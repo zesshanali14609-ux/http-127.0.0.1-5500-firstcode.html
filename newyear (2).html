@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="An animated Happy New Year 2027 greeting card. Tap the gift envelope for a countdown, fireworks and sounds, then tap through slides of wishes and motivational quotes. Midnight blue and gold design.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#e2bd66;--ivory:#fff8e7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1b2b5c,#050a1c 75%);color:var(--ivory);font:1.4rem/1.6 "Cormorant Garamond",serif;text-align:center}
+#card{position:relative;z-index:2;width:min(400px,92vw,54vh);aspect-ratio:9/16;border:2px solid var(--gold);border-radius:220px 220px 20px 20px;outline:1px solid var(--gold);outline-offset:-12px;background:#0a1233cc;box-shadow:0 0 60px #e2bd6644;cursor:pointer;color:inherit;font:inherit}
+.slide{display:none;position:absolute;inset:0;padding:30px;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.slide.active{display:flex;animation:in .7s ease}
+@keyframes in{from{opacity:0;transform:translateX(50px)}}
+.big{display:block;font:400 3.4rem/1.2 "Great Vibes",cursive;color:var(--gold)}
+.year{display:block;font-size:5rem;font-weight:600;line-height:1;color:var(--gold);text-shadow:0 0 30px #e2bd66aa}
+.hint{position:absolute;bottom:28px;left:0;right:0;font-size:1rem;color:var(--gold)}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;animation:burst 1.3s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y));opacity:0}}
+@media (prefers-reduced-motion:reduce){.spark{display:none}}
+
+/* Extra decorations */
+.deco{position:fixed;color:var(--gold);pointer-events:none;animation:float 4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-22px) rotate(25deg);opacity:.35}}
+.slide::before{content:"\2726\2003\2739\2003\2726";color:var(--gold)}
+.slide::after{content:"\2014\2003\2766\2003\2014";color:var(--gold)}
+.slide{padding:40px 30px 60px}
+@media (prefers-reduced-motion:reduce){.deco{animation:none}}
+
+/* Intro, rockets, mute */
+#intro{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;border:0;cursor:pointer;background:radial-gradient(circle,#1b2b5c,#050a1c 70%);color:var(--gold);font:1.5rem "Cormorant Garamond",serif}
+#gift{width:min(280px,80vw);aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold);border-radius:12px;font-size:5rem;background:linear-gradient(to bottom right,transparent 49.5%,var(--gold) 50%,transparent 50.5%) left top/50% 55% no-repeat,linear-gradient(to bottom left,transparent 49.5%,var(--gold) 50%,transparent 50.5%) right top/50% 55% no-repeat,#0a1233;box-shadow:0 0 50px #e2bd6666}
+#gift.count{animation:pop 1s ease infinite;font-weight:600}
+@keyframes pop{from{transform:scale(1.2)}}
+#mute{position:fixed;top:12px;right:12px;z-index:6;padding:8px 14px;border:1px solid var(--gold);border-radius:20px;background:#050a1c;color:var(--gold);cursor:pointer}
+.rocket{position:fixed;bottom:0;width:4px;height:22px;background:linear-gradient(#fff,#ffb347,transparent);pointer-events:none}
+
+/* Extra sparkle */
+.big,.year,.name{background:linear-gradient(100deg,#c99a3a 30%,#fff6cf 50%,#c99a3a 70%) 0 0/250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.year{font-size:6.5rem;filter:drop-shadow(0 0 16px #e2bd66)}
+.name{display:block;font-size:2.3rem;font-weight:600;letter-spacing:.08em;padding:8px 0;border-block:2px solid var(--gold);filter:drop-shadow(0 0 10px #e2bd66)}
+#card{animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 25px #e2bd6655}to{box-shadow:0 0 70px #e2bd66,0 0 120px #ff7aa866}}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:4;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.big,.year,.name,#card{animation:none}.confetti{display:none}}
+</style>
+</head>
+<body>
+<button id="intro"><span id="gift">🎁</span><span id="label">Tap to open your surprise</span></button>
+<button id="mute">Sound on</button>
+<button id="card">
+  <span class="slide active"><span class="big">Happy New Year</span><span class="year">2027</span></span>
+  <span class="slide"><span class="big">Dear friend</span><span>As a new year begins, may your home be full of peace, health and laughter.</span></span>
+  <span class="slide"><span class="big">Our wishes</span><span>New hopes<br>New dreams<br>New success<br>and many happy moments</span></span>
+  <span class="slide"><span class="big">Dream big</span><span>“Every new day is a fresh chance to begin again.”</span></span>
+  <span class="slide"><span class="big">Keep going</span><span>“Small steps every day lead to great journeys.”</span></span>
+  <span class="slide"><span class="big">Believe</span><span>“Your effort today is the success of tomorrow.”</span></span>
+  <span class="slide"><span class="big">For your family</span><span>May your home be filled with love, unity and barakah.</span></span>
+  <span class="slide"><span class="big">For your career</span><span>May your hard work open new doors and bring you great success.</span></span>
+  <span class="slide"><span class="big">For your health</span><span>May you stay healthy, calm and full of energy all year.</span></span>
+  <span class="slide"><span class="big">With love</span><span>Have a blessed 2027!</span><span class="name">ZEESHAN ALI</span></span>
+  <span class="hint">Tap to continue</span>
+</button>
+<script>
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function firework(x, y) {
+  const color = ["#ffd36b", "#ff7aa8", "#7ee0ff", "#b6ff8a"][Math.floor(Math.random() * 4)];
+  for (let i = 0; i < 24; i++) {
+    const spark = document.createElement("span");
+    const angle = i / 24 * Math.PI * 2;
+    spark.className = "spark";
+    spark.style.left = x + "px";
+    spark.style.top = y + "px";
+    spark.style.background = color;
+    spark.style.setProperty("--x", Math.cos(angle) * 110 + "px");
+    spark.style.setProperty("--y", Math.sin(angle) * 110 + "px");
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 1300);
+  }
+}
+
+document.getElementById("card").onclick = () => {
+  slides[current].classList.remove("active");
+  current = (current + 1) % slides.length;
+  slides[current].classList.add("active");
+  tone(880, 0.25, "sine", 0.12, 1320);
+  launch();
+};
+let audio, muted = false;
+function tone(freq, length, type = "sine", volume = 0.15, end = freq) {
+  if (!audio || muted) return;
+  const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime;
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  o.frequency.exponentialRampToValueAtTime(end, t + length);
+  g.gain.setValueAtTime(volume, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + length);
+  o.connect(g).connect(audio.destination);
+  o.start(t);
+  o.stop(t + length);
+}
+function boom() {
+  if (!audio || muted) return;
+  const buffer = audio.createBuffer(1, audio.sampleRate * 0.7, audio.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 3);
+  const source = audio.createBufferSource(), filter = audio.createBiquadFilter();
+  source.buffer = buffer;
+  filter.type = "lowpass";
+  filter.frequency.value = 900;
+  source.connect(filter).connect(audio.destination);
+  source.start();
+}
+function launch() {
+  const r = document.createElement("span");
+  const x = Math.random() * innerWidth, y = innerHeight * (0.1 + Math.random() * 0.45);
+  r.className = "rocket";
+  r.style.left = x + "px";
+  document.body.appendChild(r);
+  tone(300, 0.6, "triangle", 0.05, 1200);
+  r.animate([{transform: "translateY(0)"}, {transform: `translateY(${y - innerHeight}px)`}], {duration: 700, easing: "ease-out"})
+    .onfinish = () => { r.remove(); firework(x, y); boom(); };
+}
+document.getElementById("mute").onclick = e => {
+  muted = !muted;
+  e.target.textContent = muted ? "Sound off" : "Sound on";
+};
+const intro = document.getElementById("intro");
+intro.onclick = () => {
+  intro.onclick = null;
+  intro.disabled = true;
+  audio = new (window.AudioContext || window.webkitAudioContext)();
+  const gift = document.getElementById("gift");
+  document.getElementById("label").textContent = "Get ready";
+  gift.className = "count";
+  let n = 5;
+  const step = () => {
+    if (n > 0) {
+      gift.textContent = n--;
+      tone(660, 0.2);
+      setTimeout(step, 1000);
+    } else {
+      intro.remove();
+      [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.6), i * 150));
+      launch();
+      setInterval(() => { launch(); setTimeout(launch, 300); }, 1200);
+    }
+  };
+  step();
+};
+
+for (let i = 0; i < 36; i++) {
+  const d = document.createElement("span");
+  d.className = "deco";
+  d.textContent = ["✦", "✧", "★", "❄", "✺"][i % 5];
+  d.style.left = Math.random() * 96 + "vw";
+  d.style.top = Math.random() * 94 + "vh";
+  d.style.fontSize = 12 + Math.random() * 24 + "px";
+  d.style.animationDelay = -Math.random() * 4 + "s";
+  document.body.appendChild(d);
+}
+
+
+function confetti() {
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement("span");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = ["#ffd36b", "#ff7aa8", "#7ee0ff", "#b6ff8a"][i % 4];
+    document.body.appendChild(c);
+    c.animate([{transform: "translateY(0)"}, {transform: `translate(${Math.random() * 120 - 60}px, 105vh) rotate(720deg)`}],
+      {duration: 2500 + Math.random() * 2000, delay: Math.random() * 600}).onfinish = () => c.remove();
+  }
+}
+document.getElementById("card").addEventListener("click", () => {
+  if (current === slides.length - 1) confetti();
+});
+</script>
+</body>
+</html>
